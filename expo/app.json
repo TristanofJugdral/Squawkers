@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Squawkers",
+    "slug": "p996c8786a5e54933b8d6272db518f6d6",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p996c8786a5e54933b8d6272db518f6d6",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.everywherecompanion.nswd3j"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "android": {
+      "package": "app.everywherecompanion.nswd3j"
+    }
+  }
+}

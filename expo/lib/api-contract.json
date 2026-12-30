@@ -1,0 +1,658 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "blockAuthor",
+      "method": "POST",
+      "path": "/api/public/squawks/$id/block",
+      "file": "src/routes/api/public/squawks.$id.block.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createPost",
+      "method": "POST",
+      "path": "/api/public/posts",
+      "file": "src/routes/api/public/posts.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "literature",
+              "mathematics",
+              "gaming"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 80000
+          },
+          "agreed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category",
+          "title",
+          "body",
+          "agreed"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createSquawk",
+      "method": "POST",
+      "path": "/api/public/posts/$id/squawks",
+      "file": "src/routes/api/public/posts.$id.squawks.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "end": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyActivity",
+      "method": "GET",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "work": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "literature",
+                    "mathematics",
+                    "gaming"
+                  ]
+                },
+                "squawkCount": {
+                  "type": "number"
+                },
+                "unread": {
+                  "type": "number"
+                },
+                "readers": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "category",
+                "squawkCount",
+                "unread",
+                "readers"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "threads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "postId": {
+                  "type": "string"
+                },
+                "postTitle": {
+                  "type": "string"
+                },
+                "lastSquawk": {
+                  "type": "string"
+                },
+                "replies": {
+                  "type": "number"
+                },
+                "unreadReplies": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "postId",
+                "postTitle",
+                "lastSquawk",
+                "replies",
+                "unreadReplies"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string"
+              },
+              "showName": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "displayName",
+              "showName"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "work",
+          "threads",
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getPost",
+      "method": "GET",
+      "path": "/api/public/posts/$id",
+      "file": "src/routes/api/public/posts.$id.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "literature",
+              "mathematics",
+              "gaming"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "authorLabel": {
+            "type": "string"
+          },
+          "squawkCount": {
+            "type": "number"
+          },
+          "readers": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "squawkers",
+              "reddit"
+            ]
+          },
+          "hasPdf": {
+            "type": "boolean"
+          },
+          "body": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isMine": {
+            "type": "boolean"
+          },
+          "squawks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "parentId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "body": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "start": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "end": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "isPostAuthor": {
+                  "type": "boolean"
+                },
+                "mine": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "parentId",
+                "body",
+                "quote",
+                "start",
+                "end",
+                "createdAt",
+                "label",
+                "isPostAuthor",
+                "mine"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "redditComments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "depth": {
+                  "type": "number"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "depth",
+                "body",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "title",
+          "preview",
+          "authorLabel",
+          "squawkCount",
+          "readers",
+          "createdAt",
+          "source",
+          "hasPdf",
+          "body",
+          "sourceUrl",
+          "isMine",
+          "squawks",
+          "redditComments"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listPosts",
+      "method": "GET",
+      "path": "/api/public/posts",
+      "file": "src/routes/api/public/posts.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "literature",
+              "mathematics",
+              "gaming"
+            ]
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "posts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "literature",
+                    "mathematics",
+                    "gaming"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "preview": {
+                  "type": "string"
+                },
+                "authorLabel": {
+                  "type": "string"
+                },
+                "squawkCount": {
+                  "type": "number"
+                },
+                "readers": {
+                  "type": "number"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "squawkers",
+                    "reddit"
+                  ]
+                },
+                "hasPdf": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "title",
+                "preview",
+                "authorLabel",
+                "squawkCount",
+                "readers",
+                "createdAt",
+                "source",
+                "hasPdf"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "posts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pingReaders",
+      "method": "GET",
+      "path": "/api/public/posts/$id/readers",
+      "file": "src/routes/api/public/posts.$id.readers.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "viewerId": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "viewerId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "readers": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "readers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reportSquawk",
+      "method": "POST",
+      "path": "/api/public/squawks/$id/report",
+      "file": "src/routes/api/public/squawks.$id.report.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "harassment",
+              "hate",
+              "off_topic"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reason"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveProfile",
+      "method": "PUT",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "showName": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "displayName",
+          "showName"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/auth/setup.ts": "sha256:8c1ecff62a37f38631cc2e2a6e571e2d106c6408a867cb5b00f0759ae98fe3de",
+    "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
+    "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
+    "src/lib/api-schemas/squawkers.ts": "sha256:49eb853ef99112ff5180586ecd27beb4758bd4e7aa1363957185edbe04884a06",
+    "src/lib/extension-http.server.ts": "sha256:a9c5d70378a92a447f34ab8250dab487997930a9867d8f26a00bf3c1ed0c2a96",
+    "src/lib/labels.ts": "sha256:19795555e3da2e48dc4d478cb0e4d26c1c337831264b1d81f9a694cbc1040a8c",
+    "src/lib/lovable-auth-api.server.ts": "sha256:92d7408c5a1a0e892a20fc3be86eef3c4464d7ece2e9a70d8e58cb61f926f80b",
+    "src/lib/squawkers.server.ts": "sha256:e16d6a024b4820a4fc87bf33a747aa0d1501844945eba14ff052141be17394dd",
+    "src/routes/api/public/extension/reddit.ts": "sha256:1c30bcee4fd78aee39c296ea40441b9b06e534dc2aa31a5daf51e707ef529e2e",
+    "src/routes/api/public/extension/summary.ts": "sha256:73ceb6c85f21e102fc640225dd66af436ff88f58641d9ec35c74abb92ea081ca",
+    "src/routes/api/public/me.ts": "sha256:824880c2c87b21c3b348c213439b0c91135357b22f76d1d49c856046282b91aa",
+    "src/routes/api/public/posts.$id.readers.ts": "sha256:d28bb52020f537efecd7ab50edf81244b571caaac5afa6c6db82edd5f5946368",
+    "src/routes/api/public/posts.$id.squawks.ts": "sha256:60db45eda00809b00fc4b6825bce9c88fedd273a8c2cb47517fa055ef2d3646d",
+    "src/routes/api/public/posts.$id.ts": "sha256:35a7c73278a474458c3f583b7c5739b68c24a536411919fea80e31c78356efcd",
+    "src/routes/api/public/posts.ts": "sha256:97b994886aba7bb4b0e370701a77550d465feb9c937c94e3b8cc493829cac7f6",
+    "src/routes/api/public/squawks.$id.block.ts": "sha256:e6e1414bc7707a2ea3c8738dea871ff7f37b8402a2cf9307f663cde6d2aeda26",
+    "src/routes/api/public/squawks.$id.report.ts": "sha256:4e772f3743729eb18395b672c145e0aa784a6f7c356356b94f51b299533b48c6",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
+  }
+}
