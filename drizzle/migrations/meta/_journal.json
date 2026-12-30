@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798560241696,
+      "tag": "0000_squawkers_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798560285365,
+      "tag": "0001_post_feed_view",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798608729276,
+      "tag": "0002_squawk_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798618129887,
+      "tag": "0003_squawk_doorbell",
+      "breakpoints": true
+    }
+  ]
+}
